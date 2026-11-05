@@ -1,11 +1,24 @@
 <?php
 
+use App\Http\Controllers\OrganizadorController;
+use App\Http\Controllers\ParticipanteController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
-Route::view('/', 'welcome')->name('home');
+Route::get('/', function (){
+    return view('welcome');
+});
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::view('dashboard', 'dashboard')->name('dashboard');
+Auth::routes();
+Route::get('/home',[App\Http\Controllers\Controller::class]);
+
+Route::middleware(['auth', 'role:Organizador'])->prefix('organizador')->group(function () {
+    Route::get('/torneos',[OrganizadorController::class, 'index'])->name('organizador.torneos');
+    Route::get('/torneos/crear',[OrganizadorController::class, 'create'])->name('organizador.torneos.create');
+});
+
+Route::middleware(['auth', 'role:Participante'])->prefix('participante')->group(function () {
+    Route::get('/calendario',[ParticipanteController::class, 'index'])->name('participante.calendario');
 });
 
 require __DIR__.'/settings.php';
