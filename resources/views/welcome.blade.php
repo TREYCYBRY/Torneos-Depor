@@ -15,8 +15,8 @@
 
     <style>
         :root {
-            --primary: #617b9d;     /* Verde UDH */
-            --secondary: #8bb1b1;   /* Dorado UDH */
+            --primary: #617b9d;
+            --secondary: #8bb1b1;
         }
 
         body.welcome-body {

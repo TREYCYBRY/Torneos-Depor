@@ -19,9 +19,10 @@
     <style>
         :root {
             --primary: #617b9d;     /* Verde UDH */
-            --accent: #64adab;      /* Turquesa */
+            --accent: #45b0ad;
+            --secondary: #4bca50;     
             --bg-body: #F4F6F9;     /* Fondo de página */
-            --text-main: #333333;   /* Texto principal */
+            --text-main: #333333;
         }
 
         body { 
@@ -47,7 +48,7 @@
         .btn-secondary { 
             background-color: var(--secondary) !important; 
             border: none; 
-            color: #000000 !important; 
+            color: #f9f9f9 !important; 
         }
 
         .table thead { 
