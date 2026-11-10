@@ -15,14 +15,14 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Admin Organizador',
-            'email' => 'admi@gmail.com',
+            'name' => 'Organizador',
+            'email' => 'admin@gmail.com',
             'password' => Hash::make('123456789'),
             'rol' => 'Organizador',
         ]);
         User::create([
-            'name' => 'Jugador Participante',
-            'email' => 'jugador@gmail.com',
+            'name' => 'Participante',
+            'email' => 'participante@gmail.com',
             'password' => Hash::make('123456789'),
             'rol' => 'Participante',
         ]);
