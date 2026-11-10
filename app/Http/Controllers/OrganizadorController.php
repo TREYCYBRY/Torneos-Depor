@@ -15,6 +15,11 @@ class OrganizadorController extends Controller
 
     }
 
+    public function create()
+    {
+        return view('admin.torneos.create');
+    }
+
     public function store(Request $request)
     {
         $request->validate([
@@ -32,6 +37,6 @@ class OrganizadorController extends Controller
             'organizador_id' => Auth::id(),
         ]);
 
-        return redirect()->route('admin.torneos.index')->with('success', 'Creacion de torneo exitosa');
+        return redirect()->route('organizador.torneos')->with('success', 'Creacion de torneo exitosa');
     }
 }

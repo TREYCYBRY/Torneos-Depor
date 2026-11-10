@@ -2,20 +2,39 @@
 @section('content')
 <div class="container">
     <h1>Torneos Activos</h1>
-    <a href="{{ route('organizador.torneos.create') }}" class="btn btn-secondary mb-3">Nuevo Torneo</a>
+    
+    @if(session('success'))
+        <div class="alert alert-success fw-bold" style="background-color: var(--accent); color: white; border: none;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <a href="{{ route('organizador.torneos.create') }}" class="btn btn-secondary text--text-secondary mb-3">
+        Crear Nuevo Torneo
+    </a>
+    
     <table class="table table-bordered">
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Formato</th><th>Estado</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Formato</th>
+                <th>Estado</th>
+            </tr>
         </thead>
         <tbody>
-            @foreach($torneos as $t)
+            @forelse($torneos as $t)
             <tr>
-                <td>{{ $t['id'] }}</td>
-                <td>{{ $t['nombre'] }}</td>
-                <td>{{ $t['formato'] }}</td>
-                <td>{{ $t['estado'] }}</td>
+                <td>{{ $t->id }}</td>
+                <td>{{ $t->nombre }}</td>
+                <td>{{ $t->formato }}</td>
+                <td><span class="badge bg-primary">{{ $t->estado }}</span></td>
             </tr>
-            @endforeach
+            @empty
+            <tr>
+                <td colspan="4" class="text-center">Aun no hay torneos creados.</td>
+            </tr>
+            @endforelse
         </tbody>
     </table>
 </div>
