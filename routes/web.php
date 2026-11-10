@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\OrganizadorController;
 use App\Http\Controllers\ParticipanteController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -10,7 +11,7 @@ Route::get('/', function (){
 });
 
 Auth::routes();
-Route::get('/home',[App\Http\Controllers\Controller::class]);
+Route::get('/home', [HomeController::class, 'index'])->name('home');
 
 Route::middleware(['auth', 'role:Organizador'])->prefix('organizador')->group(function () {
     Route::get('/torneos',[OrganizadorController::class, 'index'])->name('organizador.torneos');
