@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Equipo extends Model
 {
     use HasFactory;
-    public $timestamps = false;
 
     protected $fillable = [
         'nombre',
