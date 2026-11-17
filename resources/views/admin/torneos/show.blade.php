@@ -60,7 +60,7 @@
                                 <tr>
                                     <td>{{ $equipo->id }}</td>
                                     <td class="fw-bold">{{ $equipo->nombre }}</td>
-                                    <td>{{ $equipo->created_at->format('d/m/Y H:i') }}</td>
+                                    <td>{{ $equipo->created_at?->format('d/m/Y H:i') ?? 'Sin fecha' }}</td>
                                 </tr>
                             @empty
                                 <tr><td colspan="3" class="text-center py-4">No hay equipos registrados aún.</td></tr>
@@ -71,6 +71,38 @@
             </div>
         </div>
     </div>
+
+    @if($torneo->partidos->count() > 0)
+    <div class="card shadow-sm mt-4">
+        <div class="card-header" style="background-color: var(--primary); color: white;">
+            <h5 class="mb-0">Fixture Generado ({{ $torneo->partidos->count() }} Partidos)</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-bordered mb-0 text-center">
+                <thead>
+                    <tr>
+                        <th>Fecha y Hora</th>
+                        <th>Equipo Local</th>
+                        <th>VS</th>
+                        <th>Equipo Visitante</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($torneo->partidos as $partido)
+                    <tr>
+                        <td>{{ \Carbon\Carbon::parse($partido->fecha_hora)->format('d/m/Y H:i') }}</td>
+                        <td class="fw-bold">{{ $partido->local->nombre }}</td>
+                        <td><span class="badge bg-secondary">VS</span></td>
+                        <td class="fw-bold">{{ $partido->visitante->nombre }}</td>
+                        <td><span class="badge bg-warning text-dark">{{ $partido->estado }}</span></td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @endif
     
     <div class="mt-4">
         <a href="{{ route('organizador.torneos') }}" class="btn btn-outline-secondary">Volver al listado</a>
