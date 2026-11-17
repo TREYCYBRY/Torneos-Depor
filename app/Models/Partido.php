@@ -7,12 +7,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Partido extends Model
 {
-use HasFactory;
+    use HasFactory;
 
     protected $fillable = [
         'torneo_id',
         'local_id',
         'visitante_id',
+        'goles_local',
+        'goles_visitante',
         'fecha_hora',
         'estado'
     ];
