@@ -26,7 +26,7 @@
             @forelse($torneos as $t)
             <tr>
                 <td>{{ $t->id }}</td>
-                <td>{{ $t->nombre }}</td>
+                <td><a href="{{ route('organizador.torneos.show', $t->id) }}" class="text-decoration-none fw-bold" style="color: var(--primary);">{{ $t->nombre }}</a></td>
                 <td>{{ $t->formato }}</td>
                 <td><span class="badge bg-primary">{{ $t->estado }}</span></td>
             </tr>
