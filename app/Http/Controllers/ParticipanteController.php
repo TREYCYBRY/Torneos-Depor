@@ -2,14 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
+use App\Models\Partido;
+
 class ParticipanteController extends Controller
 {
     public function index()
     {
-        $partidos = [
-            ['fecha' => '2026-09-05', 'rival' => 'Ciencias', 'torneo' => 'Campeonato 2026'],
-
-        ];
+        $partidos = Partido::with(['torneo', 'local', 'visitante'])
+            ->orderBy('fecha_hora', 'asc')
+            ->get();
 
         return view('participante.calendario.index', compact('partidos'));
     }
