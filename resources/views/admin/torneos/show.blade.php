@@ -14,6 +14,12 @@
         <div class="alert alert-danger fw-bold">{{ $message }}</div>
     @enderror
 
+    @if($errors->has('goles_local') || $errors->has('goles_visitante'))
+        <div class="alert alert-danger fw-bold">
+            {{ $errors->first('goles_local') ?: $errors->first('goles_visitante') }}
+        </div>
+    @endif
+
     <div class="row">
         <div class="col-md-5">
             <div class="card shadow-sm mb-4">
@@ -78,14 +84,15 @@
             <h5 class="mb-0">Fixture Generado ({{ $torneo->partidos->count() }} Partidos)</h5>
         </div>
         <div class="card-body p-0">
-            <table class="table table-bordered mb-0 text-center">
+            <table class="table table-bordered mb-0 text-center align-middle">
                 <thead>
                     <tr>
                         <th>Fecha y Hora</th>
                         <th>Equipo Local</th>
-                        <th>VS</th>
+                        <th>Marcador</th>
                         <th>Equipo Visitante</th>
                         <th>Estado</th>
+                        <th>Acción</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -93,9 +100,27 @@
                     <tr>
                         <td>{{ \Carbon\Carbon::parse($partido->fecha_hora)->format('d/m/Y H:i') }}</td>
                         <td class="fw-bold">{{ $partido->local->nombre }}</td>
-                        <td><span class="badge bg-secondary">VS</span></td>
+                        <td>
+                            <form action="{{ route('organizador.partidos.resultado', $partido->id) }}" method="POST" class="d-flex justify-content-center align-items-center gap-1">
+                                @csrf
+                                <input type="number" name="goles_local" min="0" value="{{ $partido->goles_local }}" class="form-control form-control-sm text-center" style="width: 65px;" placeholder="0">
+                                <span class="fw-bold">-</span>
+                                <input type="number" name="goles_visitante" min="0" value="{{ $partido->goles_visitante }}" class="form-control form-control-sm text-center" style="width: 65px;" placeholder="0">
+                        </td>
                         <td class="fw-bold">{{ $partido->visitante->nombre }}</td>
-                        <td><span class="badge bg-warning text-dark">{{ $partido->estado }}</span></td>
+                        <td>
+                            @if($partido->estado === 'Jugado')
+                                <span class="badge bg-success">Jugado</span>
+                            @else
+                                <span class="badge bg-warning text-dark">Pendiente</span>
+                            @endif
+                        </td>
+                        <td>
+                                <button type="submit" class="btn btn-sm btn-primary">
+                                    {{ $partido->estado === 'Jugado' ? 'Actualizar' : 'Guardar' }}
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>
