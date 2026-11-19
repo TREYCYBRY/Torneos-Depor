@@ -13,7 +13,8 @@ class EquipoController extends Controller
     public function show(string $id)
     {
         $torneo = Torneo::with(['equipos', 'partidos.local', 'partidos.visitante'])->findOrFail($id);
-        return view('admin.torneos.show', compact('torneo'));
+        $tablaPosiciones = $torneo->calcularTablaPosiciones();
+        return view('admin.torneos.show', compact('torneo', 'tablaPosiciones'));
     }
 
     public function store(Request $request, string $torneo_id)

@@ -129,6 +129,48 @@
     </div>
     @endif
     
+    @if($torneo->equipos->count() > 0)
+    <div class="card shadow-sm mt-4">
+        <div class="card-header" style="background-color: var(--primary); color: white;">
+            <h5 class="mb-0">Tabla de Posiciones - {{ $torneo->nombre }}</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-bordered mb-0 text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th class="text-start">Equipo</th>
+                        <th>PJ</th>
+                        <th>PG</th>
+                        <th>PE</th>
+                        <th>PP</th>
+                        <th>GF</th>
+                        <th>GC</th>
+                        <th>DG</th>
+                        <th>PTS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($tablaPosiciones as $index => $fila)
+                    <tr>
+                        <td class="fw-bold">{{ $index + 1 }}</td>
+                        <td class="text-start fw-bold">{{ $fila['nombre'] }}</td>
+                        <td>{{ $fila['pj'] }}</td>
+                        <td>{{ $fila['pg'] }}</td>
+                        <td>{{ $fila['pe'] }}</td>
+                        <td>{{ $fila['pp'] }}</td>
+                        <td>{{ $fila['gf'] }}</td>
+                        <td>{{ $fila['gc'] }}</td>
+                        <td>{{ $fila['dg'] }}</td>
+                        <td class="fw-bold bg-light">{{ $fila['puntos'] }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @endif
+    
     <div class="mt-4">
         <a href="{{ route('organizador.torneos') }}" class="btn btn-outline-secondary">Volver al listado</a>
     </div>
