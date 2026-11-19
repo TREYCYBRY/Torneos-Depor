@@ -6,7 +6,7 @@
         <span class="badge bg-primary fs-6">Total: {{ $partidos->count() }} encuentros</span>
     </div>
 
-    <div class="card shadow-sm">
+    <div class="card shadow-sm mb-5">
         <div class="card-body p-0">
             <table class="table table-striped table-bordered mb-0 text-center align-middle">
                 <thead>
@@ -50,5 +50,51 @@
             </table>
         </div>
     </div>
+
+    <h2 class="mb-3">Tablas de Posiciones en Tiempo Real</h2>
+    @forelse($tablasPosiciones as $tabla)
+    <div class="card shadow-sm mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center" style="background-color: var(--primary); color: white;">
+            <h5 class="mb-0">{{ $tabla['torneo'] }}</h5>
+            <span class="badge bg-light text-dark">{{ $tabla['formato'] }}</span>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-bordered mb-0 text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>Pos</th>
+                        <th class="text-start">Equipo</th>
+                        <th>PJ</th>
+                        <th>PG</th>
+                        <th>PE</th>
+                        <th>PP</th>
+                        <th>GF</th>
+                        <th>GC</th>
+                        <th>DG</th>
+                        <th>PTS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($tabla['posiciones'] as $index => $fila)
+                    <tr>
+                        <td class="fw-bold">{{ $index + 1 }}</td>
+                        <td class="text-start fw-bold">{{ $fila['nombre'] }}</td>
+                        <td>{{ $fila['pj'] }}</td>
+                        <td>{{ $fila['pg'] }}</td>
+                        <td>{{ $fila['pe'] }}</td>
+                        <td>{{ $fila['pp'] }}</td>
+                        <td>{{ $fila['gf'] }}</td>
+                        <td>{{ $fila['gc'] }}</td>
+                        <td>{{ $fila['dg'] }}</td>
+                        <td class="fw-bold bg-light">{{ $fila['puntos'] }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @empty
+    <div class="alert alert-info">Aún no hay torneos activos con tabla de posiciones disponible.</div>
+    @endforelse
 </div>
 @endsection
