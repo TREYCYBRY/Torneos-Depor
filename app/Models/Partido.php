@@ -14,7 +14,8 @@ use HasFactory;
         'local_id',
         'visitante_id',
         'fecha_hora',
-        'estado'
+        'estado',
+        'ronda',
     ];
 
     public function torneo()
