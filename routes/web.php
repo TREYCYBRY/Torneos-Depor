@@ -20,6 +20,7 @@ Route::middleware(['auth', 'role:Organizador'])->prefix('organizador')->group(fu
     Route::get('/torneos/{id}', [App\Http\Controllers\EquipoController::class, 'show'])->name('organizador.torneos.show');
     Route::post('/torneos/{id}/equipos', [App\Http\Controllers\EquipoController::class, 'store'])->name('organizador.equipos.store');
     Route::post('/torneos/{id}/fixture', [App\Http\Controllers\EquipoController::class, 'generarFixture'])->name('organizador.fixture.generar');
+    Route::post('/partidos/{id}/resultado', [App\Http\Controllers\EquipoController::class, 'registrarResultado'])->name('organizador.partidos.resultado');
 });
 
 Route::middleware(['auth', 'role:Participante'])->prefix('participante')->group(function () {
