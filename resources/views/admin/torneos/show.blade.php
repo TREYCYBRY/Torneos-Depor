@@ -2,8 +2,23 @@
 @section('content')
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Gestión: {{ $torneo->nombre }}</h1>
-        <span class="badge {{ $torneo->estado == 'Activo' ? 'bg-success' : 'bg-secondary' }} fs-5">{{ $torneo->estado }}</span>
+        <div>
+            <h1 class="mb-0">Gestión: {{ $torneo->nombre }}</h1>
+            <small class="text-muted fw-bold">Formato: {{ $torneo->formato }}</small>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            @if($torneo->estado === 'Activo')
+                <form action="{{ route('organizador.torneos.recordatorio', $torneo->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-warning fw-bold">Enviar Recordatorio</button>
+                </form>
+                <form action="{{ route('organizador.torneos.finalizar', $torneo->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-dark fw-bold" onclick="return confirm('¿Finalizar el torneo?')">Finalizar Torneo</button>
+                </form>
+            @endif
+            <span class="badge {{ $torneo->estado == 'Activo' ? 'bg-success' : ($torneo->estado == 'Finalizado' ? 'bg-dark' : 'bg-secondary') }} fs-5">{{ $torneo->estado }}</span>
+        </div>
     </div>
 
     @if(session('success'))
@@ -57,9 +72,16 @@
                     <h5 class="mb-0" style="color: var(--primary);">Equipos Inscritos ({{ $torneo->equipos->count() }})</h5>
                 </div>
                 <div class="card-body p-0">
-                    <table class="table table-striped mb-0">
+                    <table class="table table-striped mb-0 align-middle">
                         <thead>
-                            <tr><th>ID</th><th>Nombre del Equipo</th><th>Fecha Inscripción</th></tr>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre del Equipo</th>
+                                <th>Fecha Inscripción</th>
+                                @if($torneo->estado === 'Borrador')
+                                    <th>Acciones</th>
+                                @endif
+                            </tr>
                         </thead>
                         <tbody>
                             @forelse($torneo->equipos as $equipo)
@@ -67,9 +89,24 @@
                                     <td>{{ $equipo->id }}</td>
                                     <td class="fw-bold">{{ $equipo->nombre }}</td>
                                     <td>{{ $equipo->created_at?->format('d/m/Y H:i') ?? 'Sin fecha' }}</td>
+                                    @if($torneo->estado === 'Borrador')
+                                        <td>
+                                            <form action="{{ route('organizador.equipos.destroy', $equipo->id) }}" method="POST" class="d-inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Retirar este equipo del torneo?')">
+                                                    Retirar
+                                                </button>
+                                            </form>
+                                        </td>
+                                    @endif
                                 </tr>
                             @empty
-                                <tr><td colspan="3" class="text-center py-4">No hay equipos registrados aún.</td></tr>
+                                <tr>
+                                    <td colspan="{{ $torneo->estado === 'Borrador' ? 4 : 3 }}" class="text-center py-4">
+                                        No hay equipos registrados aún.
+                                    </td>
+                                </tr>
                             @endforelse
                         </tbody>
                     </table>
@@ -87,6 +124,7 @@
             <table class="table table-bordered mb-0 text-center align-middle">
                 <thead>
                     <tr>
+                        <th>Ronda / Fase</th>
                         <th>Fecha y Hora</th>
                         <th>Equipo Local</th>
                         <th>Marcador</th>
@@ -98,6 +136,7 @@
                 <tbody>
                     @foreach($torneo->partidos as $partido)
                     <tr>
+                        <td class="fw-bold">{{ $partido->ronda ?? 'General' }}</td>
                         <td>{{ \Carbon\Carbon::parse($partido->fecha_hora)->format('d/m/Y H:i') }}</td>
                         <td class="fw-bold">{{ $partido->local->nombre }}</td>
                         <td>

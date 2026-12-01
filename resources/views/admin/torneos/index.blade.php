@@ -20,19 +20,41 @@
                 <th>Nombre</th>
                 <th>Formato</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
             @forelse($torneos as $t)
             <tr>
                 <td>{{ $t->id }}</td>
-                <td><a href="{{ route('organizador.torneos.show', $t->id) }}" class="text-decoration-none fw-bold" style="color: var(--primary);">{{ $t->nombre }}</a></td>
+                <td>
+                    <a href="{{ route('organizador.torneos.show', $t->id) }}" class="text-decoration-none fw-bold" style="color: var(--primary);">
+                        {{ $t->nombre }}
+                    </a>
+                </td>
                 <td>{{ $t->formato }}</td>
-                <td><span class="badge bg-primary">{{ $t->estado }}</span></td>
+                <td>
+                    <span class="badge {{ $t->estado == 'Activo' ? 'bg-success' : ($t->estado == 'Finalizado' ? 'bg-dark' : 'bg-secondary') }}">
+                        {{ $t->estado }}
+                    </span>
+                </td>
+                <td>
+                    @if($t->estado === 'Borrador')
+                        <form action="{{ route('organizador.torneos.destroy', $t->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar este torneo?')">
+                                Eliminar
+                            </button>
+                        </form>
+                    @else
+                        <span class="text-muted small">En curso / Cerrado</span>
+                    @endif
+                </td>
             </tr>
             @empty
             <tr>
-                <td colspan="4" class="text-center">Aun no hay torneos creados.</td>
+                <td colspan="5" class="text-center">Aún no has creado ningún torneo.</td>
             </tr>
             @endforelse
         </tbody>

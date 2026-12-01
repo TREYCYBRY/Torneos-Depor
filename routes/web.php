@@ -25,6 +25,7 @@ Route::middleware(['auth', 'role:Organizador'])->prefix('organizador')->group(fu
 
 Route::middleware(['auth', 'role:Participante'])->prefix('participante')->group(function () {
     Route::get('/calendario', [ParticipanteController::class, 'index'])->name('participante.calendario');
-});
+    Route::post('/notificaciones/{id}/leer', [ParticipanteController::class, 'marcarLeida'])->name('participante.notificaciones.leer');
+    });
 
 require __DIR__.'/settings.php';
