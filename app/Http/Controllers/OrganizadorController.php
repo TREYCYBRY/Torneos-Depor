@@ -39,4 +39,18 @@ class OrganizadorController extends Controller
 
         return redirect()->route('organizador.torneos')->with('success', 'Creacion de torneo exitosa');
     }
+    public function destroy(string $id)
+    {
+        $torneo = Torneo::where('organizador_id', Auth::id())->findOrFail($id);
+
+        if ($torneo->estado !== 'Borrador') {
+            return redirect()->route('organizador.torneos')
+                ->withErrors(['error' => 'Solo se pueden eliminar torneos en estado Borrador.']);
+        }
+
+        $torneo->delete();
+
+        return redirect()->route('organizador.torneos')
+            ->with('success', 'Torneo eliminado correctamente.');
+    }
 }

@@ -16,7 +16,8 @@ class Partido extends Model
         'goles_local',
         'goles_visitante',
         'fecha_hora',
-        'estado'
+        'estado',
+        'ronda',
     ];
 
     public function torneo()
