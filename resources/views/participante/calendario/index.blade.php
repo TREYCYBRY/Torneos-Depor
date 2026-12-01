@@ -6,6 +6,45 @@
         <span class="badge bg-primary fs-6">Total: {{ $partidos->count() }} encuentros</span>
     </div>
 
+    @if(session('success'))
+        <div class="alert alert-success fw-bold">{{ session('success') }}</div>
+    @endif
+
+    @if($notificaciones->count() > 0)
+    <div class="card shadow-sm mb-4 border-warning">
+        <div class="card-header bg-warning text-dark fw-bold">
+            Notificaciones y Recordatorios ({{ $notificaciones->where('leida', false)->count() }} sin leer)
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach($notificaciones as $notif)
+            <li class="list-group-item d-flex justify-content-between align-items-center {{ $notif->leida ? 'text-muted' : 'fw-bold' }}">
+                <span>{{ $notif->mensaje }} <small class="text-muted">({{ $notif->created_at->diffForHumans() }})</small></span>
+                @if(!$notif->leida)
+                    <form action="{{ route('participante.notificaciones.leer', $notif->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Marcar leída</button>
+                    </form>
+                @else
+                    <span class="badge bg-secondary">Leída</span>
+                @endif
+            </li>
+            @endforeach
+        </ul>
+    </div>
+    @endif
+
+    <form method="GET" action="{{ route('participante.calendario') }}" class="row g-2 mb-3 align-items-center">
+        <div class="col-auto"><label class="fw-bold">Filtrar por Torneo:</label></div>
+        <div class="col-md-4">
+            <select name="torneo_id" class="form-select" onchange="this.form.submit()">
+                <option value="">-- Todos los torneos --</option>
+                @foreach($torneosDisponibles as $t)
+                    <option value="{{ $t->id }}" {{ $torneoSeleccionado == $t->id ? 'selected' : '' }}>{{ $t->nombre }}</option>
+                @endforeach
+            </select>
+        </div>
+    </form>
+
     <div class="card shadow-sm mb-5">
         <div class="card-body p-0">
             <table class="table table-striped table-bordered mb-0 text-center align-middle">

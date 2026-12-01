@@ -151,4 +151,35 @@ class EquipoController extends Controller
         return redirect()->route('organizador.torneos.show', $partido->torneo_id)
             ->with('success', 'Resultado registrado correctamente.');
     }
+    public function finalizarTorneo(string $torneo_id)
+    {
+        $torneo = Torneo::findOrFail($torneo_id);
+        $torneo->update(['estado' => 'Finalizado']);
+
+        return redirect()->route('organizador.torneos.show', $torneo_id)
+            ->with('success', 'El torneo ha sido marcado como Finalizado.');
+    }
+
+    public function enviarRecordatorio(string $torneo_id)
+    {
+        $torneo = Torneo::with('partidos')->findOrFail($torneo_id);
+        $pendientes = $torneo->partidos->where('estado', 'Pendiente')->count();
+
+        if ($pendientes === 0) {
+            return redirect()->route('organizador.torneos.show', $torneo_id)
+                ->withErrors(['fixture' => 'No hay partidos pendientes para enviar recordatorios.']);
+        }
+
+        $participantes = User::where('rol', 'Participante')->get();
+        foreach ($participantes as $usuario) {
+            Notificacion::create([
+                'user_id' => $usuario->id,
+                'mensaje' => "Recordatorio ({$torneo->nombre}): Tienes {$pendientes} partido(s) pendiente(s) programado(s). Revisa tu calendario.",
+                'leida'   => false,
+            ]);
+        }
+
+        return redirect()->route('organizador.torneos.show', $torneo_id)
+            ->with('success', "Se enviaron recordatorios a {$participantes->count()} participante(s).");
+    }
 }
